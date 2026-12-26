@@ -8,6 +8,7 @@ Interview preparation app with a React/Vite frontend and an Express backend.
 - Apply `server/schema.sql` to the configured PostgreSQL database. It is safe to apply to an existing database and does not delete data.
 - Frontend: run `cd client`, `npm install`, then `npm run dev`. Local development calls `http://localhost:5000/api` by default; set `VITE_API_URL` only when pointing at a different API.
 - Check backend and database connectivity at `http://localhost:5000/health`.
+- For password reset email, set `EMAIL_USER` to the Gmail sender and `EMAIL_PASS` to a Google App Password (not the normal Gmail password). Enable 2-Step Verification, create an App Password, and set the same values in Render's backend environment. `EMAIL_HOST`, `EMAIL_PORT`, and `EMAIL_SECURE` default to Gmail SMTP settings.
 
 ## Deploy
 

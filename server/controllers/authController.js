@@ -330,7 +330,10 @@ const forgotPassword = async (req, res) => {
 
     try {
 
-        const { email } = req.body;
+        const submittedEmail = req.body.email;
+        const email = typeof submittedEmail === "string"
+            ? submittedEmail.trim().toLowerCase()
+            : "";
 
         if (!email) {
 
@@ -465,7 +468,13 @@ const forgotPassword = async (req, res) => {
 
     catch (error) {
 
-        console.log(error);
+        console.error("Forgot password failed:", error);
+
+        if (error.code === "EAUTH" || error.code === "ECONNECTION" || error.code === "ETIMEDOUT") {
+            return res.status(503).json({
+                message: "Password reset email is unavailable. Configure EMAIL_USER and a valid Gmail App Password in the backend environment.",
+            });
+        }
 
         res.status(500).json({
 
