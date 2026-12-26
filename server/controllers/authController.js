@@ -12,9 +12,14 @@ const registerUser = async (req, res) => {
 
     try {
 
-        const { name, email, password } = req.body;
+        const { name, email: submittedEmail, password } = req.body;
 
-        if (!name || !email || !password) {
+        const normalizedName = typeof name === "string" ? name.trim() : "";
+        const email = typeof submittedEmail === "string"
+            ? submittedEmail.trim().toLowerCase()
+            : "";
+
+        if (!normalizedName || !email || !password) {
 
             return res.status(400).json({
 
@@ -54,7 +59,7 @@ const registerUser = async (req, res) => {
 
             [
 
-                name,
+                normalizedName,
 
                 email,
 
@@ -76,7 +81,17 @@ const registerUser = async (req, res) => {
 
     catch (error) {
 
-        console.log(error);
+        console.error("Registration failed:", error);
+
+        if (error.code === "23505") {
+            return res.status(409).json({ message: "User already exists" });
+        }
+
+        if (error.code === "42P01" || error.code === "42703") {
+            return res.status(503).json({
+                message: "User database schema is missing or outdated. Run server/schema.sql against the configured PostgreSQL database, then try again.",
+            });
+        }
 
         res.status(500).json({
 
@@ -96,7 +111,10 @@ const loginUser = async (req, res) => {
 
     try {
 
-        const { email, password } = req.body;
+        const { email: submittedEmail, password } = req.body;
+        const email = typeof submittedEmail === "string"
+            ? submittedEmail.trim().toLowerCase()
+            : "";
 
         if (!email || !password) {
 
@@ -176,11 +194,17 @@ const loginUser = async (req, res) => {
 
     catch (error) {
 
-        console.log(error);
+        console.error("Login failed:", error);
+
+        if (error.code === "42P01" || error.code === "42703") {
+            return res.status(503).json({
+                message: "User database schema is missing or outdated. Run server/schema.sql against the configured PostgreSQL database, then try again.",
+            });
+        }
 
         res.status(500).json({
 
-            message: "Server Error"
+            message: "Login service is temporarily unavailable. Check backend database configuration and logs."
 
         });
 

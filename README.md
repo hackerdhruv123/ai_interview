@@ -4,8 +4,10 @@ Interview preparation app with a React/Vite frontend and an Express backend.
 
 ## Local development
 
-- Frontend: `cd client`, `npm install`, then `npm run dev`
-- Backend: `cd server`, `npm install`, copy `.env.example` to `.env`, then `npm run dev`
+- Backend: copy `server/.env.example` to `server/.env`, fill in the PostgreSQL settings, then run `cd server`, `npm install`, and `npm run dev`.
+- Apply `server/schema.sql` to the configured PostgreSQL database. It is safe to apply to an existing database and does not delete data.
+- Frontend: run `cd client`, `npm install`, then `npm run dev`. Local development calls `http://localhost:5000/api` by default; set `VITE_API_URL` only when pointing at a different API.
+- Check backend and database connectivity at `http://localhost:5000/health`.
 
 ## Deploy
 

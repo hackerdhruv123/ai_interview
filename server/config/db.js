@@ -1,19 +1,16 @@
 const { Pool } = require("pg");
+
+const connectionString = process.env.DATABASE_URL;
 const pool = new Pool({
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+  ...(connectionString
+    ? { connectionString, ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : undefined }
+    : {
+        host: process.env.DB_HOST,
+        port: process.env.DB_PORT ? Number(process.env.DB_PORT) : undefined,
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        database: process.env.DB_NAME,
+      }),
 });
-pool
-  .query("SELECT 1")
-  .then(() => {
-    console.log("✅ PostgreSQL Connected Successfully");
-  })
-  .catch((err) => {
-    console.log("❌ Database Connection Failed");
-    console.log(err.message);
-  });
 
 module.exports = pool;
