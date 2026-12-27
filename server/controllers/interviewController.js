@@ -35,6 +35,18 @@ const startInterview = async (req, res) => {
         mode,
       });
 
+    if (
+      mode === "mcq" &&
+      (!Array.isArray(interviewQuestions) ||
+        interviewQuestions.length !== Number(questions) ||
+        interviewQuestions.some((item) => !Array.isArray(item.options) || item.options.length !== 4))
+    ) {
+      return res.status(502).json({
+        success: false,
+        message: "MCQ choices could not be generated. Please try again.",
+      });
+    }
+
     return res.status(200).json({
       success: true,
       message: "Interview generated successfully.",

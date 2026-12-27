@@ -430,6 +430,7 @@ const QuestionScreen = () => {
                     <label className="block text-slate-300 font-semibold mb-3 text-sm">
                       Select one answer
                     </label>
+                    {(questions[currentQuestion]?.options || []).length > 0 ? (
                     <div className="space-y-3">
                       {(questions[currentQuestion]?.options || []).map((option, optionIndex) => {
                         const selectedIndex = responses[currentQuestion]?.answer === ""
@@ -468,6 +469,18 @@ const QuestionScreen = () => {
                         );
                       })}
                     </div>
+                    ) : (
+                      <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-4 text-sm text-amber-200">
+                        MCQ choices were missing from this question. Start a new MCQ practice session to try again.
+                        <button
+                          type="button"
+                          onClick={() => navigate("/interview")}
+                          className="ml-2 font-bold underline underline-offset-2"
+                        >
+                          Back to setup
+                        </button>
+                      </div>
+                    )}
                     {responses[currentQuestion]?.answer !== undefined &&
                       responses[currentQuestion]?.answer !== "" && (
                         <div className="mt-4 rounded-xl border border-cyan-400/20 bg-cyan-500/10 p-4 text-sm leading-6 text-slate-300">

@@ -63,6 +63,15 @@ function Interview() {
         mode,
       });
 
+      if (
+        mode === "mcq" &&
+        (!Array.isArray(response.data.questions) ||
+          response.data.questions.length === 0 ||
+          response.data.questions.some((item) => !Array.isArray(item.options) || item.options.length !== 4))
+      ) {
+        throw new Error("MCQ options could not be generated. Please try again.");
+      }
+
       navigate("/question-screen", {
         state: {
           questions: response.data.questions,
