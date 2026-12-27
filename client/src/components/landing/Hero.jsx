@@ -2,7 +2,7 @@ import { Sparkles } from "lucide-react";
 function Hero() {
   return (
     <section
-      className="relative min-h-screen bg-cover bg-center bg-fixed overflow-hidden"
+      className="landing-hero relative min-h-screen bg-cover bg-center bg-fixed overflow-hidden"
       
     >
 
@@ -14,13 +14,13 @@ function Hero() {
 
       <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-purple-500/20 blur-3xl"></div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 min-h-screen flex items-center">
+      <div className="landing-hero-content relative z-10 max-w-7xl mx-auto px-6 lg:px-10 min-h-screen flex items-center">
 
         <div className="grid lg:grid-cols-2 gap-16 items-center w-full">
 
           {/* LEFT */}
 
-          <div>
+          <div className="landing-hero-copy">
 
             {/* Badge */}
 
@@ -69,6 +69,7 @@ function Hero() {
 
             <div
               className="
+              landing-hero-card
               relative
               w-full
               max-w-lg

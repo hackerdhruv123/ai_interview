@@ -23,6 +23,7 @@ function Navbar() {
   return (
     <nav
       className="
+      landing-nav
       fixed
       top-0
       left-0
@@ -36,6 +37,7 @@ function Navbar() {
     >
       <div
         className="
+        landing-nav-inner
         max-w-7xl
         mx-auto
         px-6
@@ -51,7 +53,7 @@ function Navbar() {
 
         <Link
           to="/"
-          className="flex items-center gap-3 group"
+          className="landing-brand flex items-center gap-3 group"
         >
           <div
             className="
@@ -79,7 +81,7 @@ function Navbar() {
 
           <div>
 
-            <h1 className="text-2xl font-black text-white">
+            <h1 className="landing-brand-name text-2xl font-black text-white">
 
               InterviewAce
 
@@ -89,7 +91,7 @@ function Navbar() {
 
             </h1>
 
-            <p className="text-xs text-slate-400">
+            <p className="landing-brand-tagline text-xs text-slate-400">
               AI Mock Interview Platform
             </p>
 
@@ -192,6 +194,8 @@ function Navbar() {
         {/* Mobile Button */}
 
         <button
+          type="button"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           onClick={() => setIsOpen(!isOpen)}
           className="
           lg:hidden

@@ -40,24 +40,108 @@ svg {
 
   .public-page section.min-h-screen {
     min-height: auto !important;
-    padding-top: 5rem;
-    padding-bottom: 2.5rem;
-  }
-
-  .public-page section.min-h-screen > .max-w-7xl {
-    min-height: auto !important;
-    padding-top: 1.5rem;
+    padding-top: 4.75rem;
     padding-bottom: 1.5rem;
   }
 
-  .public-page h1 {
-    font-size: clamp(2.25rem, 11vw, 3.25rem) !important;
-    line-height: 1.08 !important;
+  .public-page .landing-hero-content {
+    min-height: auto !important;
+    padding-top: 1.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .landing-nav-inner {
+    height: 4.25rem !important;
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+  }
+
+  .landing-brand {
+    min-width: 0;
+    gap: 0.6rem !important;
+  }
+
+  .landing-brand > div:first-child {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    border-radius: 0.85rem !important;
+    flex: 0 0 auto;
+  }
+
+  .landing-brand-name {
+    white-space: nowrap;
+    font-size: clamp(1.1rem, 5vw, 1.35rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  .landing-brand-tagline {
+    margin-top: 0.15rem;
+    font-size: 0.65rem !important;
+    white-space: nowrap;
+  }
+
+  .landing-nav-inner > button {
+    flex: 0 0 auto;
+    width: 2.65rem !important;
+    height: 2.65rem !important;
+  }
+
+  .landing-hero h1 {
+    font-size: clamp(2.55rem, 11.5vw, 3.5rem) !important;
+    line-height: 1.06 !important;
     overflow-wrap: anywhere;
   }
 
+  .landing-hero-copy > p {
+    margin-top: 1.25rem !important;
+    font-size: 1.05rem !important;
+    line-height: 1.65 !important;
+  }
+
+  .landing-hero-copy > div:first-child {
+    max-width: 100%;
+    padding: 0.55rem 0.8rem !important;
+    font-size: 0.82rem;
+  }
+
+  .landing-hero-card {
+    margin-top: 0.75rem;
+    padding: 1.1rem !important;
+    border-radius: 1.35rem !important;
+  }
+
+  .landing-hero-card h2 {
+    font-size: 1.55rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .landing-hero-card > div:first-child > div:last-child {
+    width: 3.5rem !important;
+    height: 3.5rem !important;
+    border-radius: 1rem !important;
+    font-size: 1.65rem !important;
+  }
+
+  .landing-hero-card .grid-cols-3 {
+    gap: 0.5rem !important;
+    margin-top: 1.5rem !important;
+  }
+
+  .landing-hero-card .grid-cols-3 > div {
+    padding: 0.6rem 0.25rem !important;
+    border-radius: 0.8rem !important;
+  }
+
+  .landing-hero-card .grid-cols-3 h3 {
+    font-size: 1.1rem !important;
+  }
+
+  .landing-hero-card .grid-cols-3 p {
+    font-size: 0.65rem !important;
+  }
+
   .public-page h2 {
-    font-size: clamp(1.75rem, 8vw, 2.5rem) !important;
+    font-size: clamp(1.65rem, 7vw, 2.25rem) !important;
     line-height: 1.15 !important;
   }
 
@@ -230,5 +314,13 @@ svg {
   main .grid-cols-5,
   main .grid-cols-6 {
     grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .landing-brand-tagline {
+    display: none;
+  }
+
+  .landing-hero h1 {
+    font-size: clamp(2.3rem, 11vw, 2.8rem) !important;
   }
 }
