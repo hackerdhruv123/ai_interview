@@ -3,7 +3,6 @@ import {
   BarChart3,
   FileText,
   Mic,
-  Settings,
   Bot,
   Sparkles,
   ArrowRight,
@@ -205,11 +204,6 @@ function DashboardPreview() {
                 <div className="flex items-center gap-4 rounded-2xl px-5 py-4 text-slate-300 hover:bg-white/5 transition">
                   <BarChart3 size={20} />
                   Analytics
-                </div>
-
-                <div className="flex items-center gap-4 rounded-2xl px-5 py-4 text-slate-300 hover:bg-white/5 transition">
-                  <Settings size={20} />
-                  Settings
                 </div>
 
               </div>

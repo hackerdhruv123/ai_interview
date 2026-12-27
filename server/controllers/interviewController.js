@@ -16,6 +16,7 @@ const startInterview = async (req, res) => {
       difficulty,
       questions,
       type,
+      mode = "subjective",
     } = req.body;
 
     if (!role || !difficulty || !questions || !type) {
@@ -31,6 +32,7 @@ const startInterview = async (req, res) => {
         difficulty,
         questions,
         type,
+        mode,
       });
 
     return res.status(200).json({
@@ -63,6 +65,7 @@ const submitInterview = async (req, res) => {
       role,
       questions,
       answers,
+      mode = "subjective",
     } = req.body;
 
     if (
@@ -83,6 +86,7 @@ const submitInterview = async (req, res) => {
         role,
         questions,
         answers,
+        mode,
       });
 
     const userId =

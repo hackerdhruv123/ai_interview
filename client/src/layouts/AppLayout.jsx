@@ -1,9 +1,48 @@
+import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
+import api from "../api/axios";
 import background from "../assets/images/background.jpg";
 
 function AppLayout() {
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("user") || "null");
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    let active = true;
+
+    const syncUser = (nextUser) => {
+      if (!active) return;
+      setUser(nextUser);
+    };
+
+    const refreshUser = async () => {
+      try {
+        const response = await api.get("/auth/profile");
+        const profile = response.data;
+        localStorage.setItem("user", JSON.stringify(profile));
+        syncUser(profile);
+      } catch {
+        // Keep the cached login details visible if the profile request is temporarily unavailable.
+      }
+    };
+
+    const handleUserUpdated = (event) => syncUser(event.detail);
+    window.addEventListener("user-updated", handleUserUpdated);
+    refreshUser();
+
+    return () => {
+      active = false;
+      window.removeEventListener("user-updated", handleUserUpdated);
+    };
+  }, []);
+
   return (
     <div
       className="min-h-screen bg-cover bg-center bg-fixed"
@@ -15,13 +54,13 @@ function AppLayout() {
       <div className="min-h-screen bg-black/40 backdrop-blur-sm flex">
 
         {/* Sidebar */}
-        <Sidebar />
+        <Sidebar user={user} />
 
         {/* Main Content */}
         <div className="flex-1 flex flex-col min-w-0">
 
           {/* Topbar */}
-          <Topbar />
+          <Topbar user={user} />
 
           {/* Page Content */}
           <main className="flex-1 overflow-y-auto p-6">

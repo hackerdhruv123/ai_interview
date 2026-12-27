@@ -17,7 +17,7 @@ function Stats() {
     {
       id: 2,
       title: "Average Score",
-      value: "92%",
+      value: "95%",
       icon: <Trophy size={30} />,
       color: "bg-green-600",
     },

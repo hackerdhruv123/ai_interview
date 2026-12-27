@@ -16,6 +16,7 @@ const generateInterviewQuestions = async ({
   difficulty,
   questions,
   type,
+  mode = "subjective",
 }) => {
   try {
 
@@ -24,7 +25,32 @@ const generateInterviewQuestions = async ({
     const sessionSeed = crypto.randomUUID();
     const randomAngle = Math.floor(Math.random() * 1000);
 
-    const prompt = `
+    const prompt = mode === "mcq" ? `
+You are an expert interview practice question writer.
+Generate ${questions} unique multiple-choice questions for this role.
+Role: ${role}
+Difficulty: ${difficulty}
+Interview type: ${type}
+
+Rules:
+- Each question must have exactly four plausible options.
+- There must be exactly one correct answer.
+- correctAnswer must be an integer from 0 to 3 matching the options array.
+- Include a brief explanation of why the correct option is right.
+- Avoid duplicate questions and ambiguous options.
+- Return only valid JSON, no markdown or extra text.
+
+Format:
+[
+  {
+    "question": "...",
+    "type": "technical",
+    "options": ["...", "...", "...", "..."],
+    "correctAnswer": 0,
+    "explanation": "..."
+  }
+]
+` : `
 You are an expert interviewer conducting a fresh, one-of-a-kind interview session.
 
 Session ID: ${sessionSeed}
@@ -79,6 +105,20 @@ Format:
 
     let parsedQuestions = JSON.parse(cleanedText);
 
+    if (mode === "mcq") {
+      parsedQuestions = parsedQuestions.filter((q) =>
+        typeof q.question === "string" &&
+        Array.isArray(q.options) &&
+        q.options.length === 4 &&
+        Number.isInteger(q.correctAnswer) &&
+        q.correctAnswer >= 0 &&
+        q.correctAnswer < 4
+      );
+      if (parsedQuestions.length === 0) {
+        throw new Error("The model did not return valid multiple-choice questions.");
+      }
+    }
+
     // Safety net: agar Gemini khud hi ek list ke andar
     // duplicate/similar question de de to filter karo
     const seen = new Set();
@@ -107,8 +147,32 @@ const evaluateInterview = async ({
   role,
   questions,
   answers,
+  mode = "subjective",
 }) => {
   try {
+
+    if (mode === "mcq") {
+      const answered = questions.reduce((total, question, index) =>
+        total + (answers[index]?.answer !== "" && answers[index]?.answer != null ? 1 : 0), 0);
+      const correct = questions.reduce((total, question, index) =>
+        total + (Number(answers[index]?.answer) === question.correctAnswer ? 1 : 0), 0);
+      const score = questions.length ? Math.round((correct / questions.length) * 100) : 0;
+      const skipped = questions.length - answered;
+      return {
+        score,
+        technical_score: score,
+        communication_score: score,
+        problem_solving: score,
+        confidence_score: score,
+        strengths: [`You answered ${correct} of ${questions.length} questions correctly.`],
+        improvements: skipped
+          ? [`Try all questions next time; ${skipped} were left unanswered.`]
+          : score === 100
+            ? ["Keep practising with a harder difficulty."]
+            : ["Review the explanations and retry the questions you missed."],
+        feedback: `MCQ practice complete: ${correct}/${questions.length} correct (${score}%).`,
+      };
+    }
 
     // "answers" ab {question, answer, skipped} objects ka array hai,
     // isliye .answer nikaalna hoga, plain string nahi hai

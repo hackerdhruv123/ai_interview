@@ -10,6 +10,8 @@ import {
   Target,
   Trophy,
   ShieldCheck,
+  MessageSquareText,
+  ListChecks,
 } from "lucide-react";
 import api from "../api/axios";
 
@@ -20,6 +22,7 @@ function Interview() {
   const [difficulty, setDifficulty] = useState("Medium");
   const [questions, setQuestions] = useState(10);
   const [type, setType] = useState("Technical");
+  const [mode, setMode] = useState("subjective");
   const [loading, setLoading] = useState(false);
 
   const roles = [
@@ -57,11 +60,14 @@ function Interview() {
         difficulty,
         questions,
         type,
+        mode,
       });
 
       navigate("/question-screen", {
         state: {
           questions: response.data.questions,
+          role,
+          mode,
         },
       });
 
@@ -226,6 +232,47 @@ function Interview() {
         </div>
 
         <div className="grid gap-8 lg:grid-cols-2">
+
+          {/* Practice Mode */}
+          <div className="lg:col-span-2">
+            <label className="mb-3 block font-semibold text-slate-300">
+              Choose Practice Mode
+            </label>
+            <div className="grid gap-4 md:grid-cols-2">
+              {[
+                {
+                  value: "subjective",
+                  title: "Subjective Q&A",
+                  description: "Write your own answers and get AI feedback on your responses.",
+                  Icon: MessageSquareText,
+                },
+                {
+                  value: "mcq",
+                  title: "MCQ Practice",
+                  description: "Choose an option for each question and see your score and explanations.",
+                  Icon: ListChecks,
+                },
+              ].map(({ value, title, description, Icon }) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={mode === value}
+                  onClick={() => setMode(value)}
+                  className={`rounded-2xl border p-5 text-left transition ${
+                    mode === value
+                      ? "border-cyan-400 bg-cyan-500/10 ring-2 ring-cyan-500/20"
+                      : "border-white/10 bg-slate-900/50 hover:border-cyan-400/40"
+                  }`}
+                >
+                  <div className="flex items-center gap-3 text-white">
+                    <Icon size={22} className={mode === value ? "text-cyan-300" : "text-slate-400"} />
+                    <span className="text-lg font-bold">{title}</span>
+                  </div>
+                  <p className="mt-3 text-sm leading-6 text-slate-400">{description}</p>
+                </button>
+              ))}
+            </div>
+          </div>
 
           {/* Role */}
 

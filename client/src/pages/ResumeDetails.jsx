@@ -84,6 +84,35 @@ const ResumeDetails = () => {
 </div>
 
         {/* Summary */}
+        {resume.jobMatchScore !== null && resume.jobMatchScore !== undefined && (
+          <div className="bg-cyan-500/10 rounded-3xl p-6 border border-cyan-400/20 mb-6">
+            <h2 className="text-xl font-bold text-cyan-300 mb-2">
+              Job Match: {resume.jobMatchScore}/100
+            </h2>
+            {resume.targetRole && <p className="text-slate-200 mb-2">Target role: {resume.targetRole}</p>}
+            <p className="text-slate-300">{resume.jobMatchSummary}</p>
+          </div>
+        )}
+
+        {resume.priorityImprovements?.length > 0 && (
+          <div className="bg-white/10 rounded-3xl p-6 border border-yellow-400/20 mb-6">
+            <h2 className="text-yellow-300 text-xl font-bold mb-4">Best Changes to Make</h2>
+            <ol className="list-decimal space-y-2 pl-5 text-slate-300">
+              {resume.priorityImprovements.map((item, index) => <li key={index}>{item}</li>)}
+            </ol>
+          </div>
+        )}
+
+        {resume.bulletSuggestions?.length > 0 && (
+          <div className="bg-white/10 rounded-3xl p-6 border border-blue-400/20 mb-6">
+            <h2 className="text-blue-300 text-xl font-bold mb-4">Resume Bullet Suggestions</h2>
+            <ul className="space-y-2 text-slate-300">
+              {resume.bulletSuggestions.map((item, index) => <li key={index}>• {item}</li>)}
+            </ul>
+          </div>
+        )}
+
+        {/* Summary */}
         <div className="bg-white/10 rounded-3xl p-6 border border-white/10 mb-6">
           <h2 className="text-xl font-bold text-white mb-3">
             Summary

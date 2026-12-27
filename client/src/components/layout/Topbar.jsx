@@ -1,6 +1,6 @@
 import { Bell, Search, CalendarDays } from "lucide-react";
 
-function Topbar() {
+function Topbar({ user }) {
 
   const hour = new Date().getHours();
 
@@ -178,17 +178,17 @@ function Topbar() {
             shadow-lg
             "
           >
-            U
+            {user?.name?.trim()?.charAt(0)?.toUpperCase() || "U"}
           </div>
 
           <div className="hidden md:block">
 
             <h3 className="font-semibold text-white">
-              User
+              {user?.name || "User"}
             </h3>
 
             <p className="text-sm text-gray-300">
-              Premium Member
+              Member
             </p>
 
           </div>

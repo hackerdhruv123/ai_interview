@@ -5,9 +5,7 @@ import {
   Bot,
   History,
   BarChart3,
-  BadgeDollarSign,
   User,
-  Settings,
   LogOut,
   Menu,
   X,
@@ -21,7 +19,7 @@ import {
 
 import { useState } from "react";
 
-function Sidebar() {
+function Sidebar({ user }) {
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -65,24 +63,15 @@ function Sidebar() {
       path: "/analytics",
     },
     {
-      name: "Pricing",
-      icon: <BadgeDollarSign size={22} />,
-      path: "/pricing",
-    },
-    {
       name: "Profile",
       icon: <User size={22} />,
       path: "/profile",
-    },
-    {
-      name: "Settings",
-      icon: <Settings size={22} />,
-      path: "/settings",
     },
   ];
 
   const handleLogout = () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("user");
     navigate("/login", {
       replace: true,
     });
@@ -292,17 +281,17 @@ function Sidebar() {
               text-lg
               "
             >
-              U
+              {user?.name?.trim()?.charAt(0)?.toUpperCase() || "U"}
             </div>
 
             <div>
 
               <h3 className="font-semibold text-white">
-                User
+                {user?.name || "User"}
               </h3>
 
               <p className="text-sm text-gray-400">
-                Premium Member
+                Member
               </p>
 
             </div>

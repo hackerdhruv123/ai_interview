@@ -14,11 +14,20 @@ const analyzeResumeController = async (req, res) => {
   try {
     const pastedResume =
       typeof req.body.resumeText === "string" ? req.body.resumeText.trim() : "";
+    const jobDescription =
+      typeof req.body.jobDescription === "string" ? req.body.jobDescription.trim() : "";
 
     if (!req.file && !pastedResume) {
       return res.status(400).json({
         success: false,
         message: "Please upload a PDF resume or paste your resume text.",
+      });
+    }
+
+    if (jobDescription.length > 20000) {
+      return res.status(400).json({
+        success: false,
+        message: "Job description must be 20,000 characters or fewer.",
       });
     }
 
@@ -37,8 +46,15 @@ const analyzeResumeController = async (req, res) => {
       });
     }
 
+    if (resumeText.length > 50000) {
+      return res.status(400).json({
+        success: false,
+        message: "Resume text is too long to analyze. Please use a shorter version.",
+      });
+    }
+
     // Analyze using Gemini
-    const result = await analyzeResume(resumeText, req.body.jobDescription);
+    const result = await analyzeResume(resumeText, jobDescription);
 
     // Logged in user
     const userId = req.user.id;
@@ -74,6 +90,17 @@ const analyzeResumeController = async (req, res) => {
         JSON.stringify(result.missingKeywords),
         JSON.stringify({
           summary: result.summary,
+          targetRole: result.targetRole,
+          jobMatchScore: result.jobMatchScore,
+          jobMatchSummary: result.jobMatchSummary,
+          jobDescription,
+          keywordMatchScore: result.keywordMatchScore,
+          formattingScore: result.formattingScore,
+          impactScore: result.impactScore,
+          clarityScore: result.clarityScore,
+          matchedKeywords: result.matchedKeywords,
+          priorityImprovements: result.priorityImprovements,
+          bulletSuggestions: result.bulletSuggestions,
           technicalSkills: result.technicalSkills,
           softSkills: result.softSkills,
           projectFeedback: result.projectFeedback,
@@ -250,6 +277,18 @@ const getResumeById = async (req, res) => {
 
         finalVerdict:
           suggestions.finalVerdict || "",
+
+        targetRole: suggestions.targetRole || "",
+        jobMatchScore: suggestions.jobMatchScore ?? null,
+        jobMatchSummary: suggestions.jobMatchSummary || "",
+        jobDescription: suggestions.jobDescription || "",
+        keywordMatchScore: suggestions.keywordMatchScore ?? null,
+        formattingScore: suggestions.formattingScore ?? null,
+        impactScore: suggestions.impactScore ?? null,
+        clarityScore: suggestions.clarityScore ?? null,
+        matchedKeywords: suggestions.matchedKeywords || [],
+        priorityImprovements: suggestions.priorityImprovements || [],
+        bulletSuggestions: suggestions.bulletSuggestions || [],
 
         extracted_text: resume.extracted_text,
         created_at: resume.created_at,

@@ -4,8 +4,6 @@ const fs = require("fs");
 
 // Absolute uploads directory
 const uploadDir = path.join(__dirname, "..", "uploads");
-
-// Create uploads directory if it doesn't exist
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }

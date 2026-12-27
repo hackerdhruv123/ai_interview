@@ -5,7 +5,6 @@ import Features from "../components/landing/Features";
 import HowItWorks from "../components/landing/HowItWorks";
 import DashboardPreview from "../components/landing/DashboardPreview";
 import Testimonials from "../components/landing/Testimonials";
-import Pricing from "./Pricing";
 import FAQ from "../components/landing/FAQ";
 import CTA from "../components/landing/CTA";
 import Footer from "../components/landing/Footer";
@@ -42,8 +41,6 @@ function Landing() {
         <DashboardPreview />
 
         <Testimonials />
-
-        <Pricing />
 
         <FAQ />
 

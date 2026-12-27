@@ -19,9 +19,7 @@ import Interview from "./pages/Interview";
 import ResumeAnalyzer from "./pages/ResumeAnalyzer";
 import CareerCoach from "./pages/CareerCoach";
 import History from "./pages/History";
-import Pricing from "./pages/Pricing";
 import Profile from "./pages/Profile";
-import Settings from "./pages/Settings";
 import Analytics from "./pages/Analytics";
 import QuestionScreen from "./pages/QuestionScreen";
 import ResumeHistory from "./pages/ResumeHistory";
@@ -104,19 +102,9 @@ element={<Result />}
                         />
 
                         <Route
-                            path="/pricing"
-                            element={<Pricing />}
-                        />
-
-                        <Route
                             path="/profile"
                             element={<Profile />}
                         />
-                    <Route
-                            path="/settings"
-                            element={<Settings />}
-                        />
-
                     </Route>
 
                 </Route>

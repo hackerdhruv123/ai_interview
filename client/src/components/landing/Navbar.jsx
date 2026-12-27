@@ -15,10 +15,6 @@ function Navbar() {
       href: "#how-it-works",
     },
     {
-      name: "Pricing",
-      href: "#pricing",
-    },
-    {
       name: "FAQ",
       href: "#faq",
     },

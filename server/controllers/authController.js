@@ -186,7 +186,13 @@ const loginUser = async (req, res) => {
 
             message: "Login Successful",
 
-            token
+            token,
+
+            user: {
+                id: user.rows[0].id,
+                name: user.rows[0].name,
+                email: user.rows[0].email,
+            }
 
         });
 

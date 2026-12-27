@@ -26,6 +26,8 @@ const QuestionScreen = () => {
   const questions = useMemo(() => location.state?.questions || [], [location.state?.questions]);
   const role =
     location.state?.role || "Frontend Developer";
+  const mode = location.state?.mode || "subjective";
+  const isMcq = mode === "mcq";
 
   // 2 Minutes Per Question (Default)
   const totalMinutes =
@@ -193,6 +195,7 @@ const QuestionScreen = () => {
           role,
           questions,
           answers: safeResponses, // backend "answers" key expect karta hai
+          mode,
         },
         {
           headers: {
@@ -214,7 +217,7 @@ const QuestionScreen = () => {
     } finally {
       setLoading(false);
     }
-  }, [navigate, questions, responses, role]);
+  }, [navigate, questions, responses, role, mode]);
 
   useEffect(() => {
     if (loading) return;
@@ -422,40 +425,75 @@ const QuestionScreen = () => {
               {/* ================= Answer Box ================= */}
 
               <div className="mt-6">
+                {isMcq ? (
+                  <>
+                    <label className="block text-slate-300 font-semibold mb-3 text-sm">
+                      Select one answer
+                    </label>
+                    <div className="space-y-3">
+                      {(questions[currentQuestion]?.options || []).map((option, optionIndex) => {
+                        const selectedIndex = responses[currentQuestion]?.answer === ""
+                          ? null
+                          : Number(responses[currentQuestion]?.answer);
+                        const correctIndex = Number(questions[currentQuestion]?.correctAnswer);
+                        const isSelected = selectedIndex === optionIndex;
+                        const answered = selectedIndex !== null && Number.isFinite(selectedIndex);
+                        const optionStyle = answered && optionIndex === correctIndex
+                          ? "border-emerald-400 bg-emerald-500/15 text-emerald-200"
+                          : isSelected
+                            ? "border-rose-400 bg-rose-500/15 text-rose-200"
+                            : "border-slate-700 bg-slate-900/60 text-slate-200 hover:border-cyan-400/60";
 
-                <label className="block text-slate-300 font-semibold mb-3 text-sm">
-
-                  Your Answer
-
-                </label>
-
-                <textarea
-                  ref={textAreaRef}
-                  rows={8}
-                  value={responses[currentQuestion]?.answer || ""}
-                  onChange={handleAnswerChange}
-                  placeholder="Type your answer here... You can also skip this question."
-                  className="
-                    w-full
-                    rounded-2xl
-                    bg-slate-900/70
-                    border
-                    border-slate-700
-                    text-white
-                    p-4
-                    resize-none
-                    outline-none
-                    focus:ring-2
-                    focus:ring-cyan-500
-                    placeholder:text-slate-500
-                  "
-                />
-
-                <p className="mt-3 text-sm text-cyan-300">
-
-                  ✓ Answers are automatically saved while you type.
-
-                </p>
+                        return (
+                          <button
+                            key={`${currentQuestion}-${optionIndex}`}
+                            type="button"
+                            aria-pressed={isSelected}
+                            onClick={() => {
+                              const updatedResponses = [...responses];
+                              updatedResponses[currentQuestion] = {
+                                question: questions[currentQuestion],
+                                answer: String(optionIndex),
+                                skipped: false,
+                              };
+                              setResponses(updatedResponses);
+                            }}
+                            className={`w-full rounded-xl border p-4 text-left transition ${optionStyle}`}
+                          >
+                            <span className="mr-3 inline-flex h-7 w-7 items-center justify-center rounded-full border border-current text-sm font-bold">
+                              {String.fromCharCode(65 + optionIndex)}
+                            </span>
+                            {option}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {responses[currentQuestion]?.answer !== undefined &&
+                      responses[currentQuestion]?.answer !== "" && (
+                        <div className="mt-4 rounded-xl border border-cyan-400/20 bg-cyan-500/10 p-4 text-sm leading-6 text-slate-300">
+                          <span className="font-semibold text-cyan-200">Explanation: </span>
+                          {questions[currentQuestion]?.explanation || "Review the concept and try another question."}
+                        </div>
+                      )}
+                  </>
+                ) : (
+                  <>
+                    <label className="block text-slate-300 font-semibold mb-3 text-sm">
+                      Your Answer
+                    </label>
+                    <textarea
+                      ref={textAreaRef}
+                      rows={8}
+                      value={responses[currentQuestion]?.answer || ""}
+                      onChange={handleAnswerChange}
+                      placeholder="Type your answer here... You can also skip this question."
+                      className="w-full rounded-2xl bg-slate-900/70 border border-slate-700 text-white p-4 resize-none outline-none focus:ring-2 focus:ring-cyan-500 placeholder:text-slate-500"
+                    />
+                    <p className="mt-3 text-sm text-cyan-300">
+                      ✓ Answers are automatically saved while you type.
+                    </p>
+                  </>
+                )}
 
               </div>
 

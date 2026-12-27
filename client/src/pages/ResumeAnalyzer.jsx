@@ -179,7 +179,7 @@ const ResumeAnalyzer = () => {
               rows={5}
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
-              placeholder="Paste the job description to get a keyword match score..."
+              placeholder="Paste the job description to get a role-specific match score, important missing skills, and tailored improvement suggestions..."
               className="w-full rounded-2xl bg-slate-900/70 border border-slate-700 text-white p-4 resize-none outline-none focus:ring-2 focus:ring-cyan-500 placeholder:text-slate-500"
             />
           </div>
@@ -222,7 +222,7 @@ const ResumeAnalyzer = () => {
 
             {/* Overall Score */}
             <div className="backdrop-blur-xl bg-white/10 border border-white/10 rounded-3xl shadow-2xl p-8 text-center">
-              <p className="text-slate-400 mb-2">Overall ATS Score</p>
+              <p className="text-slate-400 mb-2">Estimated ATS Score</p>
               <h2 className={`text-6xl font-bold ${scoreColor(analysis.atsScore)}`}>
                 {analysis.atsScore}
                 <span className="text-2xl text-slate-500">/100</span>
@@ -233,10 +233,26 @@ const ResumeAnalyzer = () => {
                   style={{ width: `${analysis.atsScore}%` }}
                 />
               </div>
+              <p className="mt-4 text-xs leading-5 text-slate-500">
+                Estimate based on keyword match (40%), formatting (20%), impact (20%), and clarity (20%). Different employers use different ATS rules.
+              </p>
+              {analysis.targetRole && (
+                <p className="mt-2 text-sm text-slate-300">
+                  Target role: <span className="font-semibold text-cyan-300">{analysis.targetRole}</span>
+                </p>
+              )}
             </div>
 
             {/* Sub Scores */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className={`grid grid-cols-2 ${analysis.jobMatchScore !== null && analysis.jobMatchScore !== undefined ? "md:grid-cols-5" : "md:grid-cols-4"} gap-4`}>
+              {analysis.jobMatchScore !== null && analysis.jobMatchScore !== undefined && (
+                <div className="rounded-2xl bg-slate-900/70 p-5 border border-cyan-400/20">
+                  <p className="text-slate-400 text-sm">Job Match</p>
+                  <h3 className={`text-2xl font-bold mt-1 ${scoreColor(analysis.jobMatchScore)}`}>
+                    {analysis.jobMatchScore}
+                  </h3>
+                </div>
+              )}
               {[
                 { label: "Keyword Match", value: analysis.keywordMatchScore },
                 { label: "Formatting", value: analysis.formattingScore },
@@ -254,6 +270,13 @@ const ResumeAnalyzer = () => {
                 </div>
               ))}
             </div>
+
+            {analysis.jobMatchSummary && (
+              <div className="rounded-2xl border border-cyan-400/20 bg-cyan-500/10 p-5 text-slate-300 leading-7">
+                <h3 className="mb-2 font-bold text-cyan-300">Role Match Summary</h3>
+                <p>{analysis.jobMatchSummary}</p>
+              </div>
+            )}
 
             {/* Keywords */}
             {(analysis.matchedKeywords?.length > 0 ||
@@ -333,6 +356,27 @@ const ResumeAnalyzer = () => {
                 </ul>
               </div>
             </div>
+
+            {(analysis.priorityImprovements?.length > 0 || analysis.bulletSuggestions?.length > 0) && (
+              <div className="grid gap-4 lg:grid-cols-2">
+                {analysis.priorityImprovements?.length > 0 && (
+                  <div className="rounded-3xl border border-yellow-400/20 bg-white/10 p-6">
+                    <h3 className="mb-4 text-lg font-bold text-yellow-300">Best Changes to Make</h3>
+                    <ol className="list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-300">
+                      {analysis.priorityImprovements.map((item, index) => <li key={index}>{item}</li>)}
+                    </ol>
+                  </div>
+                )}
+                {analysis.bulletSuggestions?.length > 0 && (
+                  <div className="rounded-3xl border border-blue-400/20 bg-white/10 p-6">
+                    <h3 className="mb-4 text-lg font-bold text-blue-300">Resume Bullet Suggestions</h3>
+                    <ul className="space-y-3 text-sm leading-6 text-slate-300">
+                      {analysis.bulletSuggestions.map((item, index) => <li key={index}>• {item}</li>)}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Summary */}
             <div className="backdrop-blur-xl bg-white/10 border border-white/10 rounded-3xl p-6">

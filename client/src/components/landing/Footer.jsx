@@ -168,10 +168,6 @@ function Footer() {
                   Dashboard
                 </p>
 
-                <p className="text-slate-400 hover:text-cyan-300 transition cursor-pointer">
-                  Pricing
-                </p>
-
               </div>
 
             </div>

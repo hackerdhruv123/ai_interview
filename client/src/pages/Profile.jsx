@@ -63,6 +63,8 @@ function Profile() {
       );
 
       setUser(response.data.user);
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      window.dispatchEvent(new CustomEvent("user-updated", { detail: response.data.user }));
 
       setEditMode(false);
 
