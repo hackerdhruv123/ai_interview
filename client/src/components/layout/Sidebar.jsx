@@ -19,7 +19,7 @@ import {
 
 import { useState } from "react";
 
-function Sidebar({ user }) {
+function Sidebar({ user, mobileOpen = false, onClose = () => {} }) {
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -83,10 +83,12 @@ function Sidebar({ user }) {
       className={`
       ${
         collapsed
-          ? "w-24"
-          : "w-72"
+          ? "md:w-24"
+          : "md:w-72"
       }
-      min-h-screen
+      fixed inset-y-0 left-0 z-[60] w-[min(86vw,20rem)] min-h-screen
+      ${mobileOpen ? "flex" : "hidden md:flex"}
+      md:static md:z-auto
       bg-slate-900/80
       backdrop-blur-2xl
       border-r
@@ -138,9 +140,11 @@ function Sidebar({ user }) {
           )}
 
           <button
-            onClick={() =>
-              setCollapsed(!collapsed)
-            }
+            aria-label={mobileOpen ? "Close navigation menu" : collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            onClick={() => {
+              if (window.matchMedia("(max-width: 767px)").matches) onClose();
+              else setCollapsed(!collapsed);
+            }}
             className="
             p-3
             rounded-xl
@@ -172,13 +176,14 @@ function Sidebar({ user }) {
             <Link
               key={item.name}
               to={item.path}
+              onClick={onClose}
               title={collapsed ? item.name : ""}
               className={`
                 group
                 relative
                 flex
                 items-center
-                ${collapsed ? "justify-center" : "gap-4"}
+                ${collapsed ? "md:justify-center" : "gap-4"}
                 px-4
                 py-4
                 mb-3

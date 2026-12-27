@@ -1,6 +1,6 @@
-import { Bell, Search, CalendarDays } from "lucide-react";
+import { Bell, Search, CalendarDays, Menu } from "lucide-react";
 
-function Topbar({ user }) {
+function Topbar({ user, onMenuClick = () => {} }) {
 
   const hour = new Date().getHours();
 
@@ -20,6 +20,7 @@ function Topbar({ user }) {
   return (
     <header
       className="
+      app-topbar
       sticky
       top-0
       z-50
@@ -38,13 +39,22 @@ function Topbar({ user }) {
 
       {/* Left */}
 
-      <div>
+      <button
+        type="button"
+        aria-label="Open navigation menu"
+        onClick={onMenuClick}
+        className="mr-3 rounded-xl border border-white/10 bg-white/10 p-3 text-white md:hidden"
+      >
+        <Menu size={21} />
+      </button>
+
+      <div className="min-w-0 flex-1">
 
         <h1 className="text-3xl font-bold text-white">
           Dashboard
         </h1>
 
-        <div className="flex items-center gap-3 mt-2">
+        <div className="app-topbar-subtitle flex items-center gap-3 mt-2">
 
           <p className="text-gray-200">
             {greeting}

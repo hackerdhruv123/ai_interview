@@ -6,6 +6,7 @@ import api from "../api/axios";
 import background from "../assets/images/background.jpg";
 
 function AppLayout() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [user, setUser] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("user") || "null");
@@ -45,7 +46,7 @@ function AppLayout() {
 
   return (
     <div
-      className="min-h-screen bg-cover bg-center bg-fixed"
+      className="app-shell min-h-screen bg-cover bg-center bg-fixed"
       style={{
         backgroundImage: `url(${background})`,
       }}
@@ -54,16 +55,24 @@ function AppLayout() {
       <div className="min-h-screen bg-black/40 backdrop-blur-sm flex">
 
         {/* Sidebar */}
-        <Sidebar user={user} />
+        {mobileMenuOpen && (
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 z-[55] bg-slate-950/70 backdrop-blur-sm md:hidden"
+          />
+        )}
+        <Sidebar user={user} mobileOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
 
         {/* Main Content */}
         <div className="flex-1 flex flex-col min-w-0">
 
           {/* Topbar */}
-          <Topbar user={user} />
+          <Topbar user={user} onMenuClick={() => setMobileMenuOpen(true)} />
 
           {/* Page Content */}
-          <main className="flex-1 overflow-y-auto p-6">
+          <main className="app-main flex-1 min-w-0 overflow-x-hidden p-6">
             <Outlet />
           </main>
 

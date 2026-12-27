@@ -15,7 +15,7 @@ import background from "../assets/images/background.jpg";
 function Landing() {
   return (
     <div
-      className="relative min-h-screen bg-cover bg-center bg-fixed"
+      className="public-page relative min-h-screen bg-cover bg-center bg-fixed"
       style={{
         backgroundImage: `url(${background})`,
       }}

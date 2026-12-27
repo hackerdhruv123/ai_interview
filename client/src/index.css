@@ -1,3 +1,234 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Shared viewport defaults keep long labels and cards inside narrow screens. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .bg-fixed {
+    background-attachment: scroll !important;
+  }
+
+  .app-main {
+    padding: 1rem 1rem 2rem !important;
+  }
+
+  .public-page section.min-h-screen {
+    min-height: auto !important;
+    padding-top: 5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .public-page section.min-h-screen > .max-w-7xl {
+    min-height: auto !important;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .public-page h1 {
+    font-size: clamp(2.25rem, 11vw, 3.25rem) !important;
+    line-height: 1.08 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .public-page h2 {
+    font-size: clamp(1.75rem, 8vw, 2.5rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .public-page .px-6,
+  .public-page .px-8,
+  .public-page .px-10 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .public-page .p-12,
+  .public-page .p-14 {
+    padding: 1.25rem !important;
+  }
+
+  .public-page .grid {
+    min-width: 0;
+  }
+
+  .public-page img,
+  .public-page video,
+  .public-page canvas {
+    max-width: 100%;
+  }
+
+  .app-topbar {
+    min-height: 4.25rem;
+    padding: 0.65rem 0.85rem !important;
+    gap: 0.5rem;
+  }
+
+  .app-topbar h1 {
+    font-size: 1.2rem !important;
+    line-height: 1.3;
+  }
+
+  .app-topbar-subtitle {
+    margin-top: 0.2rem !important;
+    font-size: 0.75rem;
+    gap: 0.35rem !important;
+  }
+
+  .app-topbar-subtitle > div {
+    display: none;
+  }
+
+  .app-topbar > div:last-child {
+    gap: 0.4rem !important;
+  }
+
+  .app-topbar > div:last-child > button {
+    padding: 0.55rem !important;
+  }
+
+  .app-topbar > div:last-child > div {
+    padding: 0.25rem !important;
+    border: 0;
+    background: transparent;
+  }
+
+  .app-topbar > div:last-child > div > div:first-child {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  main,
+  main > *,
+  main section,
+  main article {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  main h1 {
+    font-size: clamp(1.75rem, 8vw, 2.6rem) !important;
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere;
+  }
+
+  main h2 {
+    font-size: clamp(1.35rem, 6vw, 2rem) !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere;
+  }
+
+  main h3 {
+    overflow-wrap: anywhere;
+  }
+
+  main p,
+  main label,
+  main button,
+  main a {
+    overflow-wrap: anywhere;
+  }
+
+  main input,
+  main select,
+  main textarea {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  main pre,
+  main code {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  main .grid {
+    min-width: 0;
+  }
+
+  /* Mobile-first single column prevents card content from being squeezed. */
+  main .grid-cols-2,
+  main .md\:grid-cols-2,
+  main .lg\:grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  main .flex:not(.flex-col) {
+    flex-wrap: wrap;
+  }
+
+  main .rounded-\[32px\],
+  main .rounded-\[35px\],
+  main .rounded-\[36px\],
+  main .rounded-\[40px\] {
+    border-radius: 1.25rem;
+  }
+
+  main .p-10,
+  main .p-12,
+  main .p-14 {
+    padding: 1.15rem !important;
+  }
+
+  main .px-8,
+  main .px-10,
+  main .px-12 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  main .py-20,
+  main .py-24 {
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  main .text-6xl,
+  main .text-5xl {
+    font-size: clamp(2rem, 9vw, 2.6rem) !important;
+  }
+
+  main .text-4xl {
+    font-size: clamp(1.65rem, 7vw, 2.1rem) !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-main {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  main .grid-cols-3,
+  main .grid-cols-4,
+  main .grid-cols-5,
+  main .grid-cols-6 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
