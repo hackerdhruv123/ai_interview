@@ -59,7 +59,8 @@ function Features() {
   return (
 
 <section
-className="relative py-28 overflow-hidden"
+id="features"
+className="landing-section relative scroll-mt-24 py-28 overflow-hidden"
 >
 
 {/* Glow */}

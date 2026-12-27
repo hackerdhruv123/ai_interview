@@ -38,7 +38,8 @@ function HowItWorks() {
   return (
 
 <section
-className="relative py-28 overflow-hidden"
+id="how-it-works"
+className="landing-section relative scroll-mt-24 py-28 overflow-hidden"
 >
 
 {/* Glow */}

@@ -49,7 +49,7 @@ function FAQ() {
 
   return (
 
-<section className="relative py-28 overflow-hidden">
+<section id="faq" className="landing-section relative scroll-mt-24 py-28 overflow-hidden">
 
 <div className="absolute left-0 top-0 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
 
